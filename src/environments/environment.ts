@@ -3,9 +3,17 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  firebaseConfig: {
+    apiKey: "AIzaSyDcHUWVHy0kxhbtlLZyJ02ua02uSHwxF64",
+    authDomain: "ionicfirebase-380f5.firebaseapp.com",
+    projectId: "ionicfirebase-380f5",
+    storageBucket: "ionicfirebase-380f5.firebasestorage.app",
+    messagingSenderId: "707732726048",
+    appId: "1:707732726048:web:3eaa162598ae6d11c17745",
+    measurementId: "G-VC7PMY37W9"
+  }
 };
-
 /*
  * For easier debugging in development mode, you can import the following file
  * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.
