@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 
+//
 import {
   Firestore,
   collection,
@@ -11,9 +12,10 @@ import {
   deleteDoc,
   query,
   orderBy
-} from '@angular/fire/firestore';
+} from '@angular/fire/firestore'
 import { Observable } from 'rxjs';
 
+//
 export interface Item {
   id?: string;
   name: string;
@@ -24,41 +26,49 @@ export interface Item {
 @Injectable({
   providedIn: 'root'
 })
-
 export class DataService {
 
-  constructor(private firestore: Firestore){}
+  constructor(private firestore: Firestore) {
+  }
 
-    getItems(): Observable<Item[]> {
-      const itemsCollectionsRef = collection(this.firestore, 'items');
+  //
+  getItems(): Observable<Item[]> {
+    //
+    const itemsCollectionRef = collection(this.firestore, 'items');
+    //
+    const q = query(itemsCollectionRef, orderBy('createdAt', 'desc'));
+    //
+    return collectionData(q, { idField: 'id' }) as Observable<Item[]>;
+  }
 
-      const q = query(itemsCollectionsRef, orderBy('createdAt', 'desc'));
+  //
+  getItem(id: string): Observable<Item | undefined> {
+    //
+    const itemDocRef = doc(this.firestore, `items/${id}`);
+    //
+    return docData(itemDocRef, { idField: 'id' }) as Observable<Item | undefined>;
+  }
 
-      return collectionData(q, { idField: 'id'}) as Observable<Item[]>;
+  //
+  addItem(item: Item) {
+    const itemsCollectionRef = collection(this.firestore, 'items');
+    //
+    return addDoc(itemsCollectionRef, { ...item, createdAt: Date.now() });
+  }
 
-    }
+  //
+  updateItem(item: Item) {
+    //
+    const itemDocRef = doc(this.firestore, `items/${item.id}`);
+    //
+    return updateDoc(itemDocRef, { name: item.name, description: item.description });
+  }
 
-    getItem(id: string): Observable<Item | undefined>{
-
-      const itemDocRef = doc(this.firestore, `items/${id}`);
-
-      return docData(itemDocRef, {idField: 'id'}) as Observable<Item | undefined>;
-    }
-
-    addItem(item: Item){
-      const itemsCollectionsRef = collection(this.firestore, 'items');
-
-      return addDoc(itemsCollectionsRef, { ...item, createdAt: Date.now() });
-    }
-
-    deleteItem(id: string){
-
-      const itemDocRef = doc(this.firestore, `items/${id}`);
-
-        return deleteDoc(itemDocRef);
-
-    }
-
-
-
+  //
+  deleteItem(id: string) {
+    //
+    const itemDocRef = doc(this.firestore, `items/${id}`);
+    //
+    return deleteDoc(itemDocRef);
+  }
 }

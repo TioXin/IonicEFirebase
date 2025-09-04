@@ -17,28 +17,27 @@ export class HomePage {
   constructor(
     private dataService: DataService,
     private router: Router,
-    private alertcontroller: AlertController
+    private alertController: AlertController
   ) {}
 
-
-  ngOnInit(){
-    this.dataService.getItems().subscribe(res =>{
-      this.items = res
+  ngOnInit() {
+    this.dataService.getItems().subscribe(res => {
+      this.items = res;
     });
   }
 
-  addItem(){
-    this.router.navigateByUrl('/item-detail');
+  addItem() {
+    this.router.navigateByUrl('/page-detail');
   }
 
-  editItem(item: Item){
-    this.router.navigateByUrl(`/item-detail/${item.id}`);
+  edititem(item: Item) {
+    this.router.navigateByUrl(`/page-detail/${item.id}`);
   }
 
-  async deleteItem(id: string){
-    const alert = await this.alertcontroller.create({
-      header: 'Confirmar exclusão',
-      message: 'Tem certeza que deseja excluir este item?',
+  async deleteItem(id: string) {
+    const alert = await this.alertController.create({
+      header: 'Confimar exclusão',
+      message: 'Tem erteza que deseja excluir este item?',
       buttons: [
         {
           text: 'Cancelar',
@@ -55,4 +54,5 @@ export class HomePage {
     });
     await alert.present();
   }
+
 }
